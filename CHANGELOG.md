@@ -10,6 +10,17 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `openapi.json` を DPF-API 3.7.0 から 3.8.2 へ更新し、クライアントを再生成した
+  （iij/dpf-oapi-docs `d0a3035`）。公開 API（型・関数・定数）に変更は無い
+  - レコード作成（`RecordsAPI.PostRecord`）の `name` の上限が 255 文字から **250 文字**に
+    なった。ゾーン名と末尾のドットを含めた全体の長さである。型は変わらないが、従来は
+    受け付けられた 251〜255 文字の名前は API に拒否される。本ライブラリは長さを検査しない
+    ため、拒否は API のエラー応答として返る。仕様上、レコードの一括置き換え
+    （`RecordsAPI.PutRecord` の `OverwriteRecords`）と取得結果（`Record`）の `name` の
+    上限は 255 文字のまま
+
 ## [0.6.0] - 2026-09-29
 
 ### Changed
